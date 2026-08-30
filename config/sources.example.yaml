@@ -1,5 +1,23 @@
 ai_dev:
   - https://qiita.com/tags/python/feed
   - https://qiita.com/tags/claude/feed
+  - https://zenn.dev/topics/claudecode/feed
+  - https://www.reddit.com/r/ClaudeCode/.rss
+  - https://www.reddit.com/r/LocalLLaMA/.rss
 cloud:
   - https://qiita.com/tags/aws/feed
+frontend:
+  - https://zenn.dev/topics/html/feed
+  - https://www.reddit.com/r/webdev/.rss
+tech_news:
+  - https://gigazine.net/news/rss_2.0/
+  - https://b.hatena.ne.jp/hotentry/it.rss
+  - https://hnrss.org/frontpage
+security:
+  - https://www.reddit.com/r/netsec/.rss
+fukuoka:
+  - https://www.city.fukuoka.lg.jp/data/open/rss/RSS_7354.xml
+  - https://tenjin.keizai.biz/rss.xml
+  - https://www.nishinippon.co.jp/feed/
+economy:
+  - https://www.fsa.go.jp/fsaNewsListAll_rss2.xml

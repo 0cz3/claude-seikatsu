@@ -45,10 +45,11 @@ def check_sources() -> None:
     for category, urls in sources.items():
         for url in urls:
             feed = feedparser.parse(url)
-            if feed.bozo:
-                print(f"{category} {url} ERROR {feed.bozo_exception}")
-            else:
+            if feed.entries:
                 print(f"{category} {url} {len(feed.entries)}件")
+            else:
+                reason = feed.get("bozo_exception", "取得件数0件")
+                print(f"{category} {url} ERROR {reason}")
 
 
 def main() -> None:
