@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# personal config
+config/interests.yaml
+config/sources.yaml
+config/profile.yaml
+
+# generated
+data/
+out/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# unrelated to seikatsu-kit
+idea_techniques.md
+prompt/
