@@ -1,11 +1,19 @@
+from datetime import datetime, timezone
 from pathlib import Path
 
 import feedparser
 
 from seikatsu.core.config import load_yaml
 from seikatsu.core.models import Article
+from seikatsu.tools.morning.filter import filter_recent
 
 SOURCES_PATH = Path("config/sources.yaml")
+
+
+def _to_datetime(struct_time) -> datetime | None:
+    if struct_time is None:
+        return None
+    return datetime(*struct_time[:6], tzinfo=timezone.utc)
 
 
 def parse_feed(feed: feedparser.FeedParserDict, category: str) -> list[Article]:
@@ -14,7 +22,7 @@ def parse_feed(feed: feedparser.FeedParserDict, category: str) -> list[Article]:
         Article(
             title=entry["title"],
             url=entry["link"],
-            published=entry.get("published", ""),
+            published=_to_datetime(entry.get("published_parsed")),
             source=source_name,
             category=category,
         )
@@ -44,5 +52,7 @@ def check_sources() -> None:
 
 
 def main() -> None:
-    for article in fetch_articles():
+    articles = fetch_articles()
+    recent = filter_recent(articles, datetime.now(timezone.utc))
+    for article in recent:
         print(article.category, article.title, article.url)
